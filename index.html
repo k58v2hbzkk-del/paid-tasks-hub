@@ -51,9 +51,10 @@ footer{padding:46px 0 64px;color:var(--mute);font-size:16px}footer p{margin-top:
   <canvas id="coins" role="img" aria-label="Stacks of coins. First cash-outs range from 1 dollar to 20 dollars."></canvas>
   <p class="cap w">What you need before your first cash-out</p></header>
 <main class="w">
-  <section class="gate" id="gate"><h2>Unlock all 10 sites</h2><p>Two quick steps.</p>
+  <section class="gate" id="gate"><h2>Unlock all 10 sites</h2><p>Three quick steps.</p>
     <div class="st"><i>1</i><b>Follow @Tajudeen on X</b><a class="b hot" id="fol" href="https://x.com/intent/follow?screen_name=Tajudeen" target="_blank" rel="noopener">Follow @Tajudeen</a></div>
-    <form class="st off" id="s2" novalidate><i>2</i><b>Paste a link to any of my posts</b><a class="b" href="https://x.com/Tajudeen" target="_blank" rel="noopener">Open my profile</a>
+    <div class="st off" id="s1"><i>2</i><b>Follow @Thanistarr on X</b><a class="b" id="fo2" href="https://x.com/intent/follow?screen_name=Thanistarr" target="_blank" rel="noopener">Follow @Thanistarr</a></div>
+    <form class="st off" id="s2" novalidate><i>3</i><b>Paste a link to any post by @Tajudeen</b><a class="b" href="https://x.com/Tajudeen" target="_blank" rel="noopener">Open my profile</a>
     <input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://x.com/Tajudeen/status/..." aria-label="Post link" disabled><button class="b" id="un" type="submit" disabled>Show me the sites</button><div class="msg" id="msg" role="status"></div></form></section>
   <div id="open" hidden>
     <section class="sec" id="top" style="margin-top:34px"><h2>Do this one first</h2>
@@ -86,9 +87,9 @@ $('fl').onclick=function(e){var k=e.target.getAttribute('data-f');if(!k)return;c
 $('list').onclick=function(e){var k=e.target.getAttribute('data-d');if(!k)return;inn[k]=!inn[k];S.s(R,JSON.stringify(inn));e.target.setAttribute('aria-pressed',inn[k]);e.target.textContent=inn[k]?'✓ Joined':'I joined'};
 var dj=$('dj');function dd(){dj.setAttribute('aria-pressed',!!inn.defi);dj.textContent=inn.defi?'✓ Joined':'I joined'}dj.onclick=function(){inn.defi=!inn.defi;S.s(R,JSON.stringify(inn));dd()};dd();
 function show(){$('gate').hidden=true;$('open').hidden=false;list()}
-var f=0;function arm(){if(!f)return;$('s2').classList.remove('off');$('link').disabled=false;$('un').disabled=false;$('un').className='b hot'}
-$('fol').addEventListener('click',function(){f=1;this.className='b';setTimeout(arm,3000)});document.addEventListener('visibilitychange',function(){if(!document.hidden)arm()});
-$('s2').addEventListener('submit',function(v){v.preventDefault();if(!f)return;var t=$('link').value.trim(),m=t.match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(\w+)\/status\/\d{5,}/i);
+var f=0,f2=0;function arm(){if(f){$('s1').classList.remove('off');if(!f2)$('fo2').className='b hot'}if(!f2)return;$('s2').classList.remove('off');$('link').disabled=false;$('un').disabled=false;$('un').className='b hot'}
+$('fol').addEventListener('click',function(){f=1;this.className='b';setTimeout(arm,3000)});$('fo2').addEventListener('click',function(){if(!f)return;f2=1;this.className='b';setTimeout(arm,3000)});document.addEventListener('visibilitychange',function(){if(!document.hidden)arm()});
+$('s2').addEventListener('submit',function(v){v.preventDefault();if(!f2)return;var t=$('link').value.trim(),m=t.match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(\w+)\/status\/\d{5,}/i);
  if(!m){$('msg').textContent=t?'That is not a link to an X post. Open a post, tap Share, then Copy link.':'Paste a post link first.';return}
  if(m[1].toLowerCase()!=='tajudeen'){$('msg').textContent='That link is not from @Tajudeen. Copy one from my profile.';return}
  S.s(K,'1');show();$('top').scrollIntoView()});
