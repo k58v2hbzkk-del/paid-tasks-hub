@@ -51,11 +51,12 @@ footer{padding:46px 0 64px;color:var(--mute);font-size:16px}footer p{margin-top:
   <canvas id="coins" role="img" aria-label="Stacks of coins. First cash-outs range from 1 dollar to 20 dollars."></canvas>
   <p class="cap w">What you need before your first cash-out</p></header>
 <main class="w">
-  <section class="gate" id="gate"><h2>Unlock all 10 sites</h2><p>Four quick steps.</p>
+  <section class="gate" id="gate"><h2>Unlock all 10 sites</h2><p>Five quick steps.</p>
     <div class="st"><i>1</i><b>Follow @Tajudeen on X</b><a class="b hot" id="fol" href="https://x.com/intent/follow?screen_name=Tajudeen" target="_blank" rel="noopener">Follow @Tajudeen</a></div>
     <div class="st off" id="s1"><i>2</i><b>Follow @Thanistarr on X</b><a class="b" id="fo2" href="https://x.com/intent/follow?screen_name=Thanistarr" target="_blank" rel="noopener">Follow @Thanistarr</a></div>
-    <div class="st off" id="s3"><i>3</i><b>Join the defi.com waitlist</b><p class="gn" style="margin:-4px 0 12px">It's free. Put your email, then open the email they send you and tap the link to activate. This is my invite link.</p><a class="b" id="dfi" href="https://www.defi.com/?ref=OtWSn087ac#waitlist" target="_blank" rel="noopener sponsored">Join the waitlist</a></div>
-    <form class="st off" id="s2" novalidate><i>4</i><b>Paste a link to any post by @Tajudeen</b><a class="b" href="https://x.com/Tajudeen" target="_blank" rel="noopener">Open my profile</a>
+    <div class="st off" id="s4"><i>3</i><b>Follow @G_O_A_T_Onchain on X</b><a class="b" id="fo3" href="https://x.com/intent/follow?screen_name=G_O_A_T_Onchain" target="_blank" rel="noopener">Follow @G_O_A_T_Onchain</a></div>
+    <div class="st off" id="s3"><i>4</i><b>Join the defi.com waitlist</b><p class="gn" style="margin:-4px 0 12px">It's free. Put your email, then open the email they send you and tap the link to activate. This is my invite link.</p><a class="b" id="dfi" href="https://www.defi.com/?ref=OtWSn087ac#waitlist" target="_blank" rel="noopener sponsored">Join the waitlist</a></div>
+    <form class="st off" id="s2" novalidate><i>5</i><b>Paste a link to any post by @Tajudeen</b><a class="b" href="https://x.com/Tajudeen" target="_blank" rel="noopener">Open my profile</a>
     <input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://x.com/Tajudeen/status/..." aria-label="Post link" disabled><button class="b" id="un" type="submit" disabled>Show me the sites</button><div class="msg" id="msg" role="status"></div></form></section>
   <div id="open" hidden>
     <section class="sec" id="top" style="margin-top:34px"><h2>Do this one first</h2>
@@ -90,8 +91,8 @@ var dj=$('dj');function dd(){dj.setAttribute('aria-pressed',!!inn.defi);dj.textC
 function show(){$('gate').hidden=true;$('open').hidden=false;list()}
 function ct(){try{if(localStorage.getItem('ct'))return;localStorage.setItem('ct','1')}catch(e){}['all',new Date(Date.now()+36e5).toISOString().slice(0,10)].forEach(function(d){try{fetch('https://abacus.jasoncameron.dev/hit/tj-wl-8k2m/tasks-'+d,{mode:'no-cors',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(function(){})}catch(e){}})}
 document.querySelector('#open a[href*="defi.com"]').addEventListener('click',ct);
-var f=0,f2=0,f3=0;function arm(){if(f){$('s1').classList.remove('off');if(!f2)$('fo2').className='b hot'}if(f2){$('s3').classList.remove('off');if(!f3)$('dfi').className='b hot'}if(!f3)return;$('s2').classList.remove('off');$('link').disabled=false;$('un').disabled=false;$('un').className='b hot'}
-$('fol').addEventListener('click',function(){f=1;this.className='b';setTimeout(arm,3000)});$('fo2').addEventListener('click',function(){if(!f)return;f2=1;this.className='b';setTimeout(arm,3000)});$('dfi').addEventListener('click',function(){if(!f2)return;ct();f3=1;this.className='b';setTimeout(arm,8000)});document.addEventListener('visibilitychange',function(){if(!document.hidden)arm()});
+var f=0,f2=0,f2b=0,f3=0;function arm(){if(f){$('s1').classList.remove('off');if(!f2)$('fo2').className='b hot'}if(f2){$('s4').classList.remove('off');if(!f2b)$('fo3').className='b hot'}if(f2b){$('s3').classList.remove('off');if(!f3)$('dfi').className='b hot'}if(!f3)return;$('s2').classList.remove('off');$('link').disabled=false;$('un').disabled=false;$('un').className='b hot'}
+$('fol').addEventListener('click',function(){f=1;this.className='b';setTimeout(arm,3000)});$('fo2').addEventListener('click',function(){if(!f)return;f2=1;this.className='b';setTimeout(arm,3000)});$('fo3').addEventListener('click',function(){if(!f2)return;f2b=1;this.className='b';setTimeout(arm,3000)});$('dfi').addEventListener('click',function(){if(!f2b)return;ct();f3=1;this.className='b';setTimeout(arm,8000)});document.addEventListener('visibilitychange',function(){if(!document.hidden)arm()});
 $('s2').addEventListener('submit',function(v){v.preventDefault();if(!f3)return;var t=$('link').value.trim(),m=t.match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(\w+)\/status\/\d{5,}/i);
  if(!m){$('msg').textContent=t?'That is not a link to an X post. Open a post, tap Share, then Copy link.':'Paste a post link first.';return}
  if(m[1].toLowerCase()!=='tajudeen'){$('msg').textContent='That link is not from @Tajudeen. Copy one from my profile.';return}
